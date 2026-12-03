@@ -264,7 +264,7 @@ Remember: Normal applications cannot directly access or modify protected Kernel 
 
 ## 9. Administrator vs User Mode vs Kernel Mode
 
-Bro, ye three concepts beginners ko aksar confuse karte hain.
+ye three concepts beginners ko aksar confuse karte hain.
 
 **Administrator is not the same as Kernel Mode.**
 
