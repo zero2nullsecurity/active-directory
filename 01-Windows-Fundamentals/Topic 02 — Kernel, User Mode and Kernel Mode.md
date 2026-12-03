@@ -241,15 +241,24 @@ The x86 architecture provides Ring 1 and Ring 2, but modern Windows primarily us
 
 ## 8. What Happens When an Application Tries to Access Protected Memory?
 
-Suppose a normal application tries to directly access a protected kernel memory address.
+Suppose a normal application tries to access Windows Kernel memory without permission.
 
-Windows and the CPU enforce memory protection rules. If the access is not permitted, the processor generates an exception, and Windows handles the resulting fault. Depending on the circumstances, the application may crash or receive an access violation.
+Windows and the CPU check whether the application has permission to access that memory.
+- If permission is allowed, the application can access the memory.
+- If permission is not allowed, the CPU generates an error.
+- Windows handles that error.
+- The application may stop working or show an Access Violation error.
+Example:
 
-This protection prevents ordinary applications from freely modifying critical operating system memory.
+Suppose Chrome tries to change the internal memory of the Windows Kernel.
 
-For example, a normal application cannot simply change the internal memory of the Windows Kernel because it wants to.
+Windows will not allow Chrome to do this because Chrome does not have permission.
 
-This is one of the most important security boundaries in an operating system.
+Why is this important?
+- Protects important Windows data.
+- Prevents applications from changing system memory.
+- Keeps the operating system safe and stable.
+Remember: Normal applications cannot directly access or modify protected Kernel memory without proper permission.
 
 ---
 
